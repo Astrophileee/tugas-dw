@@ -17,7 +17,7 @@ class DashboardController extends Controller
     {
         // === 1. Pendapatan Harian (7 Hari Terakhir) ===
         $dailyRevenue = Transaction::select(
-                DB::raw("strftime('%Y-%m-%d', date) as date"),
+                DB::raw("DATE_FORMAT(date, '%Y-%m-%d') as date"),
                 DB::raw('SUM(total_price) as total')
             )
             ->where('date', '>=', Carbon::now()->subDays(6))
@@ -30,7 +30,7 @@ class DashboardController extends Controller
 
         // === 2. Pendapatan Mingguan (1 Bulan Terakhir) ===
         $weeklyRevenue = Transaction::select(
-                DB::raw("strftime('%Y-W%W', date) as week"),
+                DB::raw("DATE_FORMAT(date, '%Y-W%W') as week"),
                 DB::raw('SUM(total_price) as total')
             )
             ->where('date', '>=', Carbon::now()->subMonth())
@@ -43,7 +43,7 @@ class DashboardController extends Controller
 
         // === 3. Pendapatan Bulanan (1 Tahun Terakhir) ===
         $monthlyRevenue = Transaction::select(
-                DB::raw("strftime('%m', date) as month"),
+                DB::raw("DATE_FORMAT(date ,'%m') as month"),
                 DB::raw('SUM(total_price) as total')
             )
             ->where('date', '>=', Carbon::now()->startOfYear())

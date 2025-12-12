@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('transactions', function (Blueprint $table) {
+        Schema::connection('mysql')->create('transactions', function (Blueprint $table) {
             $table->id();
             $table->string('transaction_number');
             $table->unsignedBigInteger('user_id');
